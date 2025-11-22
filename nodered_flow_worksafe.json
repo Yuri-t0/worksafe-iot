@@ -1,0 +1,188 @@
+[
+    {
+        "id": "4c3e596974bc0620",
+        "type": "tab",
+        "label": "WorkSafe Simples",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "32ed41742d1f1965",
+        "type": "inject",
+        "z": "4c3e596974bc0620",
+        "name": "Simula Sensor",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "1",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "{\"temperature\": 25.3, \"humidity\": 50, \"light\": 380, \"noise\": 650, \"posture\": \"ok\"}",
+        "payloadType": "json",
+        "x": 140,
+        "y": 120,
+        "wires": [
+            [
+                "30657ce396782da7"
+            ]
+        ]
+    },
+    {
+        "id": "30657ce396782da7",
+        "type": "function",
+        "z": "4c3e596974bc0620",
+        "name": "Classificar Status",
+        "func": "let d = msg.payload;\nlet status = \"OK\";\n\nif (d.posture === \"bad\") status = \"Postura inadequada\";\nelse if (d.light < 200) status = \"Luz insuficiente\";\nelse if (d.noise > 900) status = \"Ruído elevado\";\nelse if (d.temperature > 30) status = \"Temperatura alta\";\n\nmsg.payload.status = status;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 120,
+        "wires": [
+            [
+                "c8e20b941227b4d7",
+                "176dd4887617aef1",
+                "b54926824e7f8825",
+                "9a7b491209b04bd3"
+            ]
+        ]
+    },
+    {
+        "id": "9a7b491209b04bd3",
+        "type": "debug",
+        "z": "4c3e596974bc0620",
+        "name": "Log Dados",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 560,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "b54926824e7f8825",
+        "type": "change",
+        "z": "4c3e596974bc0620",
+        "name": "Só Temperatura",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temperature",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 590,
+        "y": 180,
+        "wires": [
+            [
+                "a0ff4478a0c13622"
+            ]
+        ]
+    },
+    {
+        "id": "c8e20b941227b4d7",
+        "type": "ui_text",
+        "z": "4c3e596974bc0620",
+        "group": "ui_group1",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Status Geral",
+        "format": "{{msg.payload.status}}",
+        "layout": "row-spread",
+        "x": 600,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "176dd4887617aef1",
+        "type": "ui_gauge",
+        "z": "4c3e596974bc0620",
+        "name": "",
+        "group": "ui_group1",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Luminosidade",
+        "label": "LDR",
+        "format": "{{msg.payload.light}}",
+        "min": 0,
+        "max": 1000,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "x": 610,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "a0ff4478a0c13622",
+        "type": "ui_chart",
+        "z": "4c3e596974bc0620",
+        "name": "",
+        "group": "ui_group1",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "label": "Temperatura",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": 20,
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "outputs": 2,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 820,
+        "y": 180,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "ui_group1",
+        "type": "ui_group",
+        "name": "WorkSafe Dashboard",
+        "tab": "ui_tab1",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "ui_tab1",
+        "type": "ui_tab",
+        "name": "WorkSafe",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    }
+]
